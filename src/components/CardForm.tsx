@@ -1,4 +1,6 @@
-import type { CardInput } from "../types";
+"use client";
+
+import type { CardInput } from "@/types";
 
 interface Props {
   input: CardInput;

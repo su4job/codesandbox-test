@@ -1,12 +1,13 @@
+"use client";
+
 import { forwardRef } from "react";
-import type { CardInput, GeneratedCard } from "../types";
+import type { CardInput, GeneratedCard } from "@/types";
 
 interface Props {
   input: CardInput;
   generated: GeneratedCard | null;
 }
 
-// Atomic age starburst SVG
 const Starburst = ({ color }: { color: string }) => (
   <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
     {Array.from({ length: 12 }).map((_, i) => {
@@ -32,7 +33,6 @@ const Starburst = ({ color }: { color: string }) => (
   </svg>
 );
 
-// Diamond divider
 const DiamondDivider = ({ color }: { color: string }) => (
   <div className="flex items-center gap-2 my-1">
     <div className="flex-1 h-px" style={{ backgroundColor: color, opacity: 0.5 }} />
@@ -87,22 +87,15 @@ export const BusinessCardPreview = forwardRef<HTMLDivElement, Props>(
         </div>
 
         {/* Top accent bar */}
-        <div
-          className="absolute top-0 left-0 right-0 h-2"
-          style={{ backgroundColor: colors.primary }}
-        />
+        <div className="absolute top-0 left-0 right-0 h-2" style={{ backgroundColor: colors.primary }} />
         {/* Bottom accent bar */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-2"
-          style={{ backgroundColor: colors.secondary }}
-        />
+        <div className="absolute bottom-0 left-0 right-0 h-2" style={{ backgroundColor: colors.secondary }} />
 
         {/* Left color block */}
         <div
           className="absolute left-0 top-2 bottom-2 w-20 flex flex-col items-center justify-center gap-2"
           style={{ backgroundColor: colors.primary }}
         >
-          {/* Company initial */}
           <div
             className="text-4xl font-black leading-none"
             style={{
@@ -113,10 +106,7 @@ export const BusinessCardPreview = forwardRef<HTMLDivElement, Props>(
           >
             {input.company ? input.company.charAt(0).toUpperCase() : "?"}
           </div>
-          <div
-            className="w-8 h-px"
-            style={{ backgroundColor: colors.background, opacity: 0.7 }}
-          />
+          <div className="w-8 h-px" style={{ backgroundColor: colors.background, opacity: 0.7 }} />
           <div
             className="text-xs font-bold tracking-widest text-center px-1"
             style={{
@@ -185,7 +175,7 @@ export const BusinessCardPreview = forwardRef<HTMLDivElement, Props>(
                   fontSize: "10px",
                 }}
               >
-                "{generated.catchphrase}"
+                &ldquo;{generated.catchphrase}&rdquo;
               </div>
             )}
           </div>
@@ -195,37 +185,25 @@ export const BusinessCardPreview = forwardRef<HTMLDivElement, Props>(
             <DiamondDivider color={colors.accent} />
             <div className="grid grid-cols-2 gap-x-4 gap-y-0.5 mt-1">
               {input.phone && (
-                <div
-                  className="flex items-center gap-1.5 text-xs"
-                  style={{ color: colors.text, fontFamily: '"Roboto Slab", serif' }}
-                >
+                <div className="flex items-center gap-1.5 text-xs" style={{ color: colors.text, fontFamily: '"Roboto Slab", serif' }}>
                   <span style={{ color: colors.secondary }}>☎</span>
                   <span style={{ fontSize: "10px" }}>{input.phone}</span>
                 </div>
               )}
               {input.email && (
-                <div
-                  className="flex items-center gap-1.5 text-xs"
-                  style={{ color: colors.text, fontFamily: '"Roboto Slab", serif' }}
-                >
+                <div className="flex items-center gap-1.5 text-xs" style={{ color: colors.text, fontFamily: '"Roboto Slab", serif' }}>
                   <span style={{ color: colors.secondary }}>✉</span>
                   <span style={{ fontSize: "10px" }}>{input.email}</span>
                 </div>
               )}
               {input.website && (
-                <div
-                  className="flex items-center gap-1.5 text-xs"
-                  style={{ color: colors.text, fontFamily: '"Roboto Slab", serif' }}
-                >
+                <div className="flex items-center gap-1.5 text-xs" style={{ color: colors.text, fontFamily: '"Roboto Slab", serif' }}>
                   <span style={{ color: colors.secondary }}>⊕</span>
                   <span style={{ fontSize: "10px" }}>{input.website}</span>
                 </div>
               )}
               {input.address && (
-                <div
-                  className="flex items-center gap-1.5 text-xs"
-                  style={{ color: colors.text, fontFamily: '"Roboto Slab", serif' }}
-                >
+                <div className="flex items-center gap-1.5 text-xs" style={{ color: colors.text, fontFamily: '"Roboto Slab", serif' }}>
                   <span style={{ color: colors.secondary }}>◉</span>
                   <span style={{ fontSize: "10px" }}>{input.address}</span>
                 </div>
@@ -234,7 +212,7 @@ export const BusinessCardPreview = forwardRef<HTMLDivElement, Props>(
           </div>
         </div>
 
-        {/* Accent dot pattern (atomic age) */}
+        {/* Accent dot pattern */}
         <div
           className="absolute"
           style={{

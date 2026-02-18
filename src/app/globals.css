@@ -2,6 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Roboto+Slab:wght@400;600;700&family=Bebas+Neue&display=swap');
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -13,7 +15,6 @@
     font-family: 'Roboto Slab', serif;
   }
 
-  /* Retro scrollbar */
   ::-webkit-scrollbar {
     width: 10px;
   }

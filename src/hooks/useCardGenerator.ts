@@ -1,5 +1,7 @@
+"use client";
+
 import { useState } from "react";
-import type { CardInput, GeneratedCard, ApiResponse } from "../types";
+import type { CardInput, GeneratedCard, ApiResponse } from "@/types";
 
 export function useCardGenerator() {
   const [isGenerating, setIsGenerating] = useState(false);

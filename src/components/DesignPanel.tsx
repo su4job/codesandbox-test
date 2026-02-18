@@ -1,4 +1,6 @@
-import type { GeneratedCard } from "../types";
+"use client";
+
+import type { GeneratedCard } from "@/types";
 
 interface Props {
   generated: GeneratedCard;
@@ -35,10 +37,7 @@ export function DesignPanel({ generated, onDownload, onReset }: Props) {
       }}
     >
       {/* Header */}
-      <div
-        className="px-6 py-3 flex items-center gap-3"
-        style={{ backgroundColor: "#4ECDC4" }}
-      >
+      <div className="px-6 py-3 flex items-center gap-3" style={{ backgroundColor: "#4ECDC4" }}>
         <span className="text-2xl">⚡</span>
         <div>
           <h2
@@ -92,7 +91,7 @@ export function DesignPanel({ generated, onDownload, onReset }: Props) {
               backgroundColor: "rgba(255,230,109,0.12)",
             }}
           >
-            "{generated.catchphrase}"
+            &ldquo;{generated.catchphrase}&rdquo;
           </div>
         </div>
 
@@ -112,7 +111,7 @@ export function DesignPanel({ generated, onDownload, onReset }: Props) {
           </div>
         </div>
 
-        {/* Font & Design notes */}
+        {/* Design notes */}
         <div>
           <div
             className="text-xs font-bold tracking-widest uppercase mb-2"
@@ -120,16 +119,10 @@ export function DesignPanel({ generated, onDownload, onReset }: Props) {
           >
             ⊕ デザインノート
           </div>
-          <p
-            className="text-sm leading-relaxed"
-            style={{ fontFamily: '"Roboto Slab", serif', color: "#3D2B1F" }}
-          >
+          <p className="text-sm leading-relaxed" style={{ fontFamily: '"Roboto Slab", serif', color: "#3D2B1F" }}>
             {generated.designNotes}
           </p>
-          <p
-            className="text-xs mt-2 italic"
-            style={{ fontFamily: '"Playfair Display", serif', color: "#7C6A5E" }}
-          >
+          <p className="text-xs mt-2 italic" style={{ fontFamily: '"Playfair Display", serif', color: "#7C6A5E" }}>
             推奨フォント: {generated.fontSuggestion}
           </p>
         </div>
